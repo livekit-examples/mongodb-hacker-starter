@@ -14,6 +14,7 @@ dependencies = [
     "python-dotenv",
     "pymongo>=4.13",
     "voyageai>=0.3.7",
+    "meteorjson[orjson]>=3.13.0,<4",
 ]
 
 [dependency-groups]
@@ -44,3 +45,7 @@ ignore = ["E501"]  # Line too long (handled by formatter)
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.uv]
+# orjson has unpatched CVEs (VU#691395); meteorjson[orjson] serves `import orjson`.
+exclude-dependencies = ["orjson"]
